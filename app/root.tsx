@@ -5,12 +5,14 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
@@ -19,13 +21,14 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800;900&family=Pixelify+Sans:wght@700&display=swap",
   },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const locale = useLocation().pathname.split("/")[1] === "en" ? "en" : "id";
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,30 +49,33 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
-  let stack: string | undefined;
-
-  if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
-    details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details;
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
-    details = error.message;
-    stack = error.stack;
-  }
-
+  const english = useLocation().pathname.split("/")[1] === "en";
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
+    <main className="error-page">
+      <a className="brand" href={english ? "/en" : "/id"}>
+        rofif<span>.</span>
+      </a>
+      <p className="error-code">{notFound ? "404" : "500"}</p>
+      <h1>
+        {english
+          ? notFound
+            ? "A little off the map."
+            : "Something went wrong."
+          : notFound
+            ? "Sepertinya tersesat."
+            : "Terjadi kesalahan."}
+      </h1>
+      <p>
+        {english
+          ? "Let's head back to the portfolio."
+          : "Mari kembali ke halaman portofolio."}
+      </p>
+      <a className="button button-primary" href={english ? "/en" : "/id"}>
+        {english ? "Back to home" : "Kembali ke beranda"} ↗
+      </a>
+      <title>{notFound ? "404" : "Error"} — Rofif Ramadhan</title>
+      <meta name="robots" content="noindex" />
     </main>
   );
 }

@@ -2,11 +2,15 @@
   "name": "portofolio-rofif",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@react-router/node": "^8.5.1",
