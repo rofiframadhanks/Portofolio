@@ -82,10 +82,21 @@ function Hero({ copy, locale }: { copy: Dictionary; locale: Locale }) {
           </h1>
           <p>{copy.hero.intro}</p>
         </div>
-        <ButtonLink href="#projects" className="hero-cta">
-          {copy.hero.cta}
-          <Icon name="down" width="18" height="18" />
-        </ButtonLink>
+        <div className="hero-actions">
+          <ButtonLink href="#projects" className="hero-cta">
+            {copy.hero.cta}
+            <Icon name="down" width="18" height="18" />
+          </ButtonLink>
+          <ButtonLink
+            href="/cv-rofif-ramadhan.pdf"
+            className="hero-cv"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.hero.previewCv}
+            <Icon name="arrow" width="17" height="17" />
+          </ButtonLink>
+        </div>
         <div className="hero-bottom">
           <span>{copy.hero.detail}</span>
           <a href="#about">

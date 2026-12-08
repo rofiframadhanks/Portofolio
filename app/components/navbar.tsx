@@ -12,11 +12,24 @@ const navigation = [
 
 export function Navbar({ locale, copy }: { locale: Locale; copy: Dictionary }) {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLElement>(null);
   const navigate = useNavigate();
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const initialTheme = savedTheme === "light" ? "light" : "dark";
+    setTheme(initialTheme);
+    document.documentElement.dataset.theme = initialTheme;
+  }, []);
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("portfolio-theme", nextTheme);
+  };
   useEffect(() => {
     setOpen(false);
   }, [locale]);
@@ -81,7 +94,94 @@ export function Navbar({ locale, copy }: { locale: Locale; copy: Dictionary }) {
       document.removeEventListener("focusin", onFocus);
     };
   }, [open]);
-  const renderNavigation = (id: string) => (
+  const renderLanguageSwitch = () => (
+    <div
+      className="language-switch"
+      role="group"
+      aria-label={copy.accessibility.language}
+    >
+      {(["id", "en"] as const).map((language) => (
+        <a
+          key={language}
+          href={`/${language}`}
+          lang={language}
+          hrefLang={language}
+          aria-label={
+            language === "id" ? copy.accessibility.toId : copy.accessibility.toEn
+          }
+          aria-current={locale === language ? "page" : undefined}
+          onClick={(event) => {
+            if (
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            event.preventDefault();
+            setOpen(false);
+            const section =
+              Array.from(
+                document.querySelectorAll<HTMLElement>("main section[id]"),
+              )
+                .filter((element) => element.getBoundingClientRect().top <= 150)
+                .at(-1)?.id || "home";
+            const hash =
+              window.location.hash || (section === "home" ? "" : `#${section}`);
+            const targetSection = hash.slice(1);
+            void Promise.resolve(
+              navigate(`/${language}${hash}`, { preventScrollReset: true }),
+            ).then(() => {
+              if (hash)
+                document.getElementById(targetSection)?.scrollIntoView({
+                  behavior: "instant",
+                  block: "start",
+                });
+              const focusTarget = document.getElementById(
+                hash ? `${targetSection}-heading` : "main",
+              );
+              focusTarget?.focus({ preventScroll: true });
+            });
+          }}
+        >
+          {language.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  );
+  const renderThemeToggle = () => (
+    <button
+      className="theme-toggle"
+      type="button"
+      aria-label={
+        theme === "dark"
+          ? locale === "id"
+            ? "Aktifkan tema terang"
+            : "Enable light theme"
+          : locale === "id"
+            ? "Aktifkan tema gelap"
+            : "Enable dark theme"
+      }
+      title={
+        theme === "dark"
+          ? locale === "id"
+            ? "Tema terang"
+            : "Light theme"
+          : locale === "id"
+            ? "Tema gelap"
+            : "Dark theme"
+      }
+      onClick={toggleTheme}
+    >
+      <Icon
+        name={theme === "dark" ? "sun" : "moon"}
+        width="19"
+        height="19"
+      />
+    </button>
+  );
+  const renderNavigation = (id: string, showControls = false) => (
     <nav
       id={id}
       className="main-navigation"
@@ -99,69 +199,12 @@ export function Navbar({ locale, copy }: { locale: Locale; copy: Dictionary }) {
           </a>
         ))}
       </div>
-      <div
-        className="language-switch"
-        role="group"
-        aria-label={copy.accessibility.language}
-      >
-        {(["id", "en"] as const).map((language) => (
-          <a
-            key={language}
-            href={`/${language}`}
-            lang={language}
-            hrefLang={language}
-            aria-label={
-              language === "id"
-                ? copy.accessibility.toId
-                : copy.accessibility.toEn
-            }
-            aria-current={locale === language ? "page" : undefined}
-            onClick={(event) => {
-              if (
-                event.button !== 0 ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-              )
-                return;
-              event.preventDefault();
-              setOpen(false);
-              // Preserve explicit deep links; use the visible section when
-              // the visitor has been browsing without a URL fragment.
-              const section =
-                Array.from(
-                  document.querySelectorAll<HTMLElement>("main section[id]"),
-                )
-                  .filter(
-                    (element) => element.getBoundingClientRect().top <= 150,
-                  )
-                  .at(-1)?.id || "home";
-              const hash =
-                window.location.hash ||
-                (section === "home" ? "" : `#${section}`);
-              const targetSection = hash.slice(1);
-              void Promise.resolve(
-                navigate(`/${language}${hash}`, {
-                  preventScrollReset: true,
-                }),
-              ).then(() => {
-                if (hash)
-                  document.getElementById(targetSection)?.scrollIntoView({
-                    behavior: "instant",
-                    block: "start",
-                  });
-                const focusTarget = document.getElementById(
-                  hash ? `${targetSection}-heading` : "main",
-                );
-                focusTarget?.focus({ preventScroll: true });
-              });
-            }}
-          >
-            {language.toUpperCase()}
-          </a>
-        ))}
-      </div>
+      {showControls && (
+        <div className="nav-controls">
+          {renderLanguageSwitch()}
+          {renderThemeToggle()}
+        </div>
+      )}
     </nav>
   );
   return (
@@ -181,6 +224,7 @@ export function Navbar({ locale, copy }: { locale: Locale; copy: Dictionary }) {
         <div className="desktop-navigation">
           {renderNavigation("main-navigation")}
         </div>
+        <div className="header-controls">{renderLanguageSwitch()}{renderThemeToggle()}</div>
         <details
           className="mobile-menu"
           open={open}
@@ -196,7 +240,7 @@ export function Navbar({ locale, copy }: { locale: Locale; copy: Dictionary }) {
           >
             <Icon name={open ? "close" : "menu"} />
           </summary>
-          {renderNavigation("mobile-navigation")}
+          {renderNavigation("mobile-navigation", true)}
         </details>
       </div>
     </header>

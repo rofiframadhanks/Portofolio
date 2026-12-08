@@ -6,7 +6,7 @@ export const profile = {
   shortName: "Rofif Ramadhan",
   email: "rofiframadhan123@gmail.com",
   github: "https://github.com/rofiframadhanks",
-  linkedin: "https://www.linkedin.com/in/rofif-ramadhan-1a2443311/",
+  linkedin: "https://www.linkedin.com/in/rofiframadhanks",
   portrait: "/portraits/rofif-black-tshirt-portrait.webp",
   portraitCutout: "/portraits/rofif-popout-hd.webp",
 };
@@ -51,6 +51,7 @@ export interface Dictionary {
     profession: string;
     intro: string;
     cta: string;
+    previewCv: string;
     scroll: string;
     hello: string;
     welcome: string;
@@ -169,6 +170,7 @@ export const dictionaries = {
       intro:
         "Halo, saya Rofif. Senang membangun aplikasi web, merangkai ide, dan terus belajar hal baru.",
       cta: "Jelajahi proyek",
+      previewCv: "Lihat CV",
       scroll: "Gulir untuk mengenal saya",
       hello: "HALO!",
       welcome: "SELAMAT DATANG",
@@ -369,6 +371,7 @@ export const dictionaries = {
       intro:
         "Hi, I'm Rofif. I enjoy building web applications, connecting ideas, and learning something new.",
       cta: "Explore my project",
+      previewCv: "View CV",
       scroll: "Scroll to get to know me",
       hello: "HELLO!",
       welcome: "WELCOME",

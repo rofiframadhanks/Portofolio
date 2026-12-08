@@ -20,7 +20,9 @@ export function Icon({
     | "file"
     | "shield"
     | "menu"
-    | "close";
+    | "close"
+    | "sun"
+    | "moon";
 } & ComponentProps<"svg">) {
   const paths: Record<typeof name, ReactNode> = {
     arrow: <path d="M5 19 19 5M5 5h14v14" />,
@@ -68,6 +70,13 @@ export function Icon({
     ),
     menu: <path d="M4 6h16M4 12h16M4 18h16" />,
     close: <path d="m6 6 12 12M6 18 18 6" />,
+    sun: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+      </>
+    ),
+    moon: <path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z" />,
   };
   return (
     <svg
