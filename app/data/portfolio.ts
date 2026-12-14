@@ -54,7 +54,6 @@ export interface Dictionary {
     previewCv: string;
     scroll: string;
     hello: string;
-    welcome: string;
     detail: string;
   };
   about: {
@@ -105,6 +104,7 @@ export interface Dictionary {
       period: string;
       kind: string;
       highlights: string[];
+      photo?: { src: string; alt: string; caption: string };
     }[];
     organizationsTitle: string;
     organizations: {
@@ -173,7 +173,6 @@ export const dictionaries = {
       previewCv: "Lihat CV",
       scroll: "Gulir untuk mengenal saya",
       hello: "HALO!",
-      welcome: "SELAMAT DATANG",
       detail: "KODE. KREASI. KOLABORASI.",
     },
     about: {
@@ -246,6 +245,12 @@ export const dictionaries = {
             "Mengimplementasikan pengelolaan dokumen, alur persetujuan, dan akses berbasis peran.",
             "Melakukan pengujian fungsional menggunakan Selenium WebDriver.",
           ],
+          photo: {
+            src: "/images/experience/internship-disnaker.jpeg",
+            alt:
+              "Empat orang berfoto di depan kantor Disnaker; salah satunya memegang laptop.",
+            caption: "Dokumentasi bersama tim saat magang IT di Disnaker Lampung.",
+          },
         },
         {
           role: "Ketua Pelaksana",
@@ -257,6 +262,11 @@ export const dictionaries = {
             "Memimpin kegiatan dari perencanaan hingga evaluasi.",
             "Mengoordinasikan tim, mengawasi operasional, dan mengambil keputusan untuk mencapai tujuan kegiatan.",
           ],
+          photo: {
+            src: "/images/experience/event-chairperson.jpeg",
+            alt: "Rofif berbicara di hadapan peserta sambil memegang mikrofon.",
+            caption: "Menyampaikan sambutan sebagai ketua pelaksana.",
+          },
         },
       ],
       organizationsTitle: "Ruang tumbuh lainnya",
@@ -374,7 +384,6 @@ export const dictionaries = {
       previewCv: "View CV",
       scroll: "Scroll to get to know me",
       hello: "HELLO!",
-      welcome: "WELCOME",
       detail: "CODE. CREATE. COLLABORATE.",
     },
     about: {
@@ -447,6 +456,12 @@ export const dictionaries = {
             "Implemented document management, approval workflows, and role-based access.",
             "Performed functional testing with Selenium WebDriver.",
           ],
+          photo: {
+            src: "/images/experience/internship-disnaker.jpeg",
+            alt:
+              "Four people pose outside the Disnaker office; one of them is holding a laptop.",
+            caption: "With the internship team at the Lampung labor office.",
+          },
         },
         {
           role: "Chief Executive",
@@ -458,6 +473,11 @@ export const dictionaries = {
             "Led the event from planning through evaluation.",
             "Coordinated the team, oversaw operations, and made key decisions to achieve the event objectives.",
           ],
+          photo: {
+            src: "/images/experience/event-chairperson.jpeg",
+            alt: "Rofif speaking to attendees while holding a microphone.",
+            caption: "Giving remarks as event chair.",
+          },
         },
       ],
       organizationsTitle: "More places I've grown",

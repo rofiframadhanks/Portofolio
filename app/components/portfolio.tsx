@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import type { Dictionary, Locale } from "../data/portfolio";
 import {
   additionalSkills,
@@ -47,12 +48,6 @@ function Hero({ copy, locale }: { copy: Dictionary; locale: Locale }) {
           <div className="sticker sticker-hello" aria-hidden="true">
             {copy.hero.hello}
             <span>✦</span>
-          </div>
-          <div className="sticker sticker-code" aria-hidden="true">
-            &lt;/&gt;
-          </div>
-          <div className="sticker sticker-welcome" aria-hidden="true">
-            {copy.hero.welcome}
           </div>
           <div className="sticker sticker-cursor" aria-hidden="true">
             <PixelCursor />
@@ -198,10 +193,67 @@ function ProjectCard({ copy }: { copy: Dictionary["project"] }) {
   );
 }
 
+type ExperiencePhoto = NonNullable<
+  Dictionary["experience"]["items"][number]["photo"]
+>;
+
+function ExperienceDocumentation({
+  photo,
+  locale,
+}: {
+  photo: ExperiencePhoto;
+  locale: Locale;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const viewLabel =
+    locale === "id"
+      ? `Perbesar foto: ${photo.caption}`
+      : `Enlarge photo: ${photo.caption}`;
+  const closeLabel = locale === "id" ? "Tutup foto" : "Close photo";
+
+  return (
+    <figure className="experience-documentation">
+      <button
+        className="experience-photo-open"
+        type="button"
+        aria-label={viewLabel}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+        <span className="photo-zoom-hint" aria-hidden="true">
+          ↗
+        </span>
+      </button>
+      <figcaption>{photo.caption}</figcaption>
+      <dialog
+        ref={dialog}
+        className="experience-lightbox"
+        aria-label={photo.caption}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button
+          className="experience-lightbox-close"
+          type="button"
+          aria-label={closeLabel}
+          onClick={() => dialog.current?.close()}
+        >
+          <Icon name="close" width="20" height="20" />
+        </button>
+        <img src={photo.src} alt={photo.alt} />
+        <p>{photo.caption}</p>
+      </dialog>
+    </figure>
+  );
+}
+
 function TimelineItem({
   item,
+  locale,
 }: {
   item: Dictionary["experience"]["items"][number];
+  locale: Locale;
 }) {
   return (
     <li className="timeline-item">
@@ -209,18 +261,25 @@ function TimelineItem({
         <span />
         2024
       </div>
-      <article className="experience-card">
-        <div className="experience-meta">
-          <span>{item.kind}</span>
-          <span>{item.period}</span>
+      <article
+        className={`experience-card ${item.photo ? "has-documentation" : ""}`}
+      >
+        <div className="experience-copy">
+          <div className="experience-meta">
+            <span>{item.kind}</span>
+            <span>{item.period}</span>
+          </div>
+          <h3>{item.role}</h3>
+          <p className="experience-organization">{item.organization}</p>
+          <ul>
+            {item.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
         </div>
-        <h3>{item.role}</h3>
-        <p className="experience-organization">{item.organization}</p>
-        <ul>
-          {item.highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
+        {item.photo && (
+          <ExperienceDocumentation photo={item.photo} locale={locale} />
+        )}
       </article>
     </li>
   );
@@ -308,7 +367,7 @@ export function Portfolio({
           <SectionHeading id="experience" {...copy.experience} />
           <ol className="timeline">
             {copy.experience.items.map((item) => (
-              <TimelineItem key={item.role} item={item} />
+              <TimelineItem key={item.role} item={item} locale={locale} />
             ))}
           </ol>
           <div className="organizations">
